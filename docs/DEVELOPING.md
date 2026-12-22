@@ -44,8 +44,7 @@ split made in `tests/conftest.py`), so a run takes about 8 minutes. The 25 slowe
 the end of its log: read them before guessing why a run got slower. Side by side, the heaviest tests take several
 times longer than alone, so a test that waits for a job, a thread or a process to end waits for that end, not for a
 fixed time. The jobs other than Linux 3.13 install only `dev,connector,fast,pdfminer`, so a test that needs another
-extra must skip without it (`pytest.importorskip`). `.github/workflows/nightly.yml` runs the random runs (below) with
-30 seeds each night. The release workflow does not run the suite again: it takes the result of the Tests run on the
+extra must skip without it (`pytest.importorskip`). The release workflow does not run the suite again: it takes the result of the Tests run on the
 tagged commit (*Releases*).
 
 **On a laptop, run little.** A full run once wrote ~25 GB and, three at a time, ran a 16 GB Mac out of memory. So:

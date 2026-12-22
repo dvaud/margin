@@ -162,7 +162,7 @@ def test_the_lock_file_names_every_package_the_install_needs():
 
 def test_every_action_is_pinned_by_its_commit_with_the_tag_as_a_comment():
     files = sorted(WORKFLOWS.glob("*.yml"))
-    assert len(files) >= 5
+    assert len(files) >= 4
     for f in files:
         for line in f.read_text("utf-8").splitlines():
             m = re.match(r"\s*(?:-\s*)?uses:\s*(\S+)(.*)$", line)
@@ -180,7 +180,7 @@ def test_dependabot_watches_the_packages_and_the_actions():
 
 
 def test_every_workflow_that_needs_the_version_has_the_tags():
-    for name in ("tests.yml", "nightly.yml", "release.yml", "tag-release.yml"):
+    for name in ("tests.yml", "release.yml", "tag-release.yml"):
         wf = _workflow(name)
         checkouts = [s for job in wf["jobs"].values() for s in job["steps"] if str(s.get("uses", "")).startswith("actions/checkout@")]
         assert checkouts and all(s.get("with", {}).get("fetch-depth") == 0 for s in checkouts), name
